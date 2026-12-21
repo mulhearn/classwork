@@ -38,7 +38,7 @@ where $r_i$ is the distance between the particle of charge $Q$ and the $i$th par
 \begin{displaymath}
 \vec{E} \equiv \frac{\vec{F}}{Q}
 \end{displaymath}
-The importance of this distinction is that the electric field is due solely due to the source charges, independent of the particle of charge $Q$ experiencing the force.  The electric field exists whether or not anything is there to experience a force!  The force experienced by a particle of charge $Q$ in an electric field $\vec{E}$ is given by:
+The importance of this distinction is that the electric field is due solely to the source charges, independent of the particle of charge $Q$ experiencing the force.  The electric field exists whether or not anything is there to experience a force!  The force experienced by a particle of charge $Q$ in an electric field $\vec{E}$ is given by:
 \begin{displaymath}
 \vec{F} = Q \vec{E}.
 \end{displaymath}
@@ -111,7 +111,7 @@ Because these devices supply a fixed voltage which is approximately constant wit
 The electrical symbols for various DC voltage sources are shown in Fig.~\ref{fig:dcsymbols}
 
 By definition, a conservative force has a single value for the relative potential $U_{ab}$ which is independent of the path taken from point $a$ to point $b$.   The same holds for $V_{ab}$.
-This implies that $V_{ab} = -V_{ba}$ which is why terminals of any voltage source have a polarity.  If we specify a reference point, we can define the electrical potential as the electrical potential difference of the point of interest and the reference point.   Most often, the reference point chosen is the earth ground, which has it's own symbol, shown in Fig.~\ref{fig:poteg}a.  In the circuit diagram of Fig.~\ref{fig:poteg}b, examples of electrical potential differences are $V_{\rm AB} = 3~{\rm V}$, $V_{\rm BC} = 2~{\rm V}$,  and $V_{\rm BA}= -3~{\rm V}$, while examples of electrical potentials are $V_A = 0$, $V_B = 3~\rm V$ $V_C = 5~\rm V$.
+This implies that $V_{ab} = -V_{ba}$ which is why terminals of any voltage source have a polarity.  If we specify a reference point, we can define the electrical potential as the electrical potential difference of the point of interest and the reference point.   Most often, the reference point chosen is the earth ground, which has its own symbol, shown in Fig.~\ref{fig:poteg}a.  In the circuit diagram of Fig.~\ref{fig:poteg}b, examples of electrical potential differences are $V_{\rm AB} = 3~{\rm V}$, $V_{\rm BC} = 2~{\rm V}$,  and $V_{\rm BA}= -3~{\rm V}$, while examples of electrical potentials are $V_A = 0$, $V_B = 3~\rm V$, and $V_C = 5~\rm V$.
 
 \section{Conductors and Resistors}
 
@@ -145,7 +145,7 @@ This relationship is referred to as Ohm's Law, and the unit of resistance is the
 
 \section{Kirchhoff's Laws}
 
-The circuits we have encountered so far are quite simple, containing at most a single closed loop with only one current to consider.  More complicated circuits can include multiple circuits.
+The circuits we have encountered so far are quite simple, containing at most a single closed loop with only one current to consider.  More complicated circuits can include multiple loops.
 Ultimately the behavior of the circuit is governed by the laws of electrostatics, but Kirchhoff's Laws conveniently cast the important results from electrostatics into a form that can be applied to any circuit.
 
 \begin{figure}[htbp]
@@ -156,7 +156,7 @@ Ultimately the behavior of the circuit is governed by the laws of electrostatics
 \draw (C) to[short,i<=$I_2$] ++(0,2);
 \end{circuitikz} 
 \end{center}
-\caption{An example of Kirchoff's Current Law:  $I_1 + I_2 = I_3$}.
+\caption{An example of Kirchhoff's Current Law:  $I_1 + I_2 = I_3$}.
 \label{fig:kcleg}
 \end{figure}
 
@@ -184,7 +184,7 @@ This is referred to as Kirchhoff's Voltage Law (KVL).  When determining the drop
 \draw (L) node[]{$2$};
 \end{circuitikz} 
 \end{center}
-\caption{An example of Kirchoff's Voltage Law.}
+\caption{An example of Kirchhoff's Voltage Law.}
 \label{fig:kvleg}
 \end{figure}
 
@@ -224,7 +224,7 @@ Pay close attention to the signs of the voltage drops across the resistors and m
 \end{center}
 \end{figure}
 
-Consider the circuit in Fig.~\ref{fig:series} in which a current $I$ flows through to resistors $R_1$ and $R_2$ in series.  We can simplify this circuit by determining a single equivalent resistance $R_{\rm eq}$ which when installed in the circuit in place of $R_1$ and $R_2$ will result in the same current $I$.
+Consider the circuit in Fig.~\ref{fig:series} in which a current $I$ flows through two resistors $R_1$ and $R_2$ in series.  We can simplify this circuit by determining a single equivalent resistance $R_{\rm eq}$ which when installed in the circuit in place of $R_1$ and $R_2$ will result in the same current $I$.
 Applying KVL to both circuits results in:
 \begin{eqnarray*}
 0 &=& V - I R_1 - I R_2 \\
@@ -259,7 +259,7 @@ R_{\rm eq} = \sum_i R_i.
 \end{center}
 \end{figure}
 
-Next consider the circuit in Fig.~\ref{fig:series} in which a total current $I$ is shared between two resistors $R_1$ and $R_2$.  Once again, we can simplify this circuit by determining a single equivalent resistance $R_{\rm eq}$ which when installed in the circuit in place of $R_1$ and $R_2$ will result in the same current $I$.  Applying KCL and KVL we determine:
+Next consider the circuit in Fig.~\ref{fig:parallel} in which a total current $I$ is shared between two resistors $R_1$ and $R_2$.  Once again, we can simplify this circuit by determining a single equivalent resistance $R_{\rm eq}$ which when installed in the circuit in place of $R_1$ and $R_2$ will result in the same current $I$.  Applying KCL and KVL we determine:
 \begin{eqnarray*}
 I &=& I_1 + I_2 \\
 0 &=& V - I_1 R_1 \\
@@ -304,7 +304,7 @@ and the output voltage is the voltage drop across one resistor $R_2$,
 \begin{displaymath}
 V_{\rm out} = I R_2 = \frac{R_2}{R_1 + R_2} V
 \end{displaymath}
-It is left as an exercise to show that the current divider circuit in Fig.~\ref{fig:dividers}b 
+It is left as an exercise to show that the current divider circuit in Fig.~\ref{fig:dividers}b satisfies:
 \begin{equation} \label{eqn:idivider}
 \frac{I_1}{I_2} = \frac{R_2}{R_1}
 \end{equation}
@@ -313,11 +313,11 @@ It is left as an exercise to show that the current divider circuit in Fig.~\ref{
 
 In electrostatics, the superposition principle states that the electric field created at a point in space by a particular charge is independent of any other charges.  This principle allows us to simplify problems in electrostatics by considering the contribution from each charge in turn, constructing a partial solution for each charge while neglecting other charges, and constructing a solution from the sum of each partial solution.
 
-In circuit analysis, the laws of electrostatics govern our circuits as well.  When considering a circuit with multiple voltage sources, we can consider one voltage source at a time, short circuiting other voltage sources.  The complete solution is simply the sum of each partial solution.
+In circuit analysis, the laws of electrostatics govern our circuits as well.  When considering a circuit with multiple sources, we can consider one source at a time, replacing every other voltage source with a short circuit and every other current source with an open circuit.  The complete solution is simply the sum of each partial solution.
 
 \section{Sources, Loads, $I$-$V$ Curves, and Power}
 
-Analyzing complicated circuits inevitably involves breaking them down into smaller parts that are more easily understood.   A particularly useful way to divide circuits is in terms of sources and loads.  Consider first the simple circuit consisting of a voltage source connected to a resistor.  As illustrated in Fig.~\ref{fig:source_load}, both the voltage source and the resistor can be considered as two separate two terminal networks.  If we wish to connect these two networks together, we must agree on a definition for the direction of the current $I$.  One of the networks will have positive current $I$ leaving the positive terminal (A), and we call this network the ``source".  The other network will have positive current entering the positive terminal, and we call this network the ``load".  
+Analyzing complicated circuits inevitably involves breaking them down into smaller parts that are more easily understood.   A particularly useful way to divide circuits is in terms of sources and loads.  Consider first the simple circuit consisting of a voltage source connected to a resistor.  As illustrated in Fig.~\ref{fig:source_load}, both the voltage source and the resistor can be considered as two separate two terminal networks.  If we wish to connect these two networks together, we must agree on a definition for the direction of the current $I$.  One of the networks will have positive current $I$ leaving the positive terminal (B), and we call this network the ``source".  The other network will have positive current entering the positive terminal, and we call this network the ``load".  
 
 \begin{figure}[htbp]
 \begin{center}
@@ -331,7 +331,7 @@ Analyzing complicated circuits inevitably involves breaking them down into small
 \end{circuitikz} \\
 (a) & (b) \\
 \end{tabular}
-\caption{ Two terminal network diagrams for (a) an ideal voltage as a source, and (b) as a resistor as load.}
+\caption{ Two terminal network diagrams for (a) an ideal voltage source as a source, and (b) a resistor as a load.}
 \label{fig:source_load}
 \end{center}
 \end{figure}
@@ -339,9 +339,9 @@ Analyzing complicated circuits inevitably involves breaking them down into small
 When considered separately, we can imagine connecting various resistors or even additional batteries to the two terminal voltage source.  However, as long as we don't do anything that breaks the voltage source, it will keep the voltage between A and B at the fixed value $V_1$ no matter what we do, providing any amount of current needed.  We can also consider connecting batteries of different sizes to the two-terminal load network.  In this case, the resistor will allow a current to flow consistent with Ohm's law, in this case:  $V = I R_1$.  We can consider both the source network and load network as having separate curves in the 
 $I$-$V$ plane, as shown in Fig.~\ref{fig:vr_iv} .  The source curve is the vertical line $V=V_1$ while the load curve is a line of slope $1/R_1$ with zero intercept.
 
-The intersection of the source $I$-$V$ curve with the load $I$-$V$ curve is the operating point for the circuit that results form connecting the load to the source.  A source providing a current $I$ while maintaining  a potential difference $V$ across it's two terminals is powering the circuit with power:
+The intersection of the source $I$-$V$ curve with the load $I$-$V$ curve is the operating point for the circuit that results from connecting the load to the source.  A source providing a current $I$ while maintaining  a potential difference $V$ across its two terminals is powering the circuit with power:
 \begin{displaymath}
-P \equiv \frac{dU}{dt} = \frac{VdQ}{dt} = V \frac{dQ}{dT} = V I
+P \equiv \frac{dU}{dt} = \frac{VdQ}{dt} = V \frac{dQ}{dt} = V I
 \end{displaymath}
 Meanwhile, the load is consuming power $P = VI$.  It is instructive to consider what would happen if you called the voltage source the load and the resistor the source.  In this case, the current simply changes sign, and you would find that at the operating point the so-called supply is providing negative power.  In other contexts you might find that both the current $I$ and the voltage $V$ are negative, so that the power provided by the source is positive.  In this case, you have likely correctly identified the roles of source and load while making a poor choice for the polarity.
 
@@ -379,8 +379,8 @@ to[R, l=$R_{\rm src}$] ++(0,+2.0) to[short, i>=$I$,-o] ++(1.0,0) node[right]{B};
 \end{center}
 \end{figure}
 
-So far, we have only considered ideal voltage sources.  All real voltage sources have additional parasitic features.  For instance, real batteries provide a voltage but also have an internal resistance.  In fact all voltage source you will encounter in ordinary circuits will have some source resistance, which is modeled as an additional resistor in series with an ideal source, as shown in Fig.~\ref{fig:vrr}a.  What is the $I$-$V$ curve of such an object?  If you leave the two terminals isolated from each other (an open circuit) no current will flow, so the voltage drop across the resistor $R_{\rm src}$ is zero, and the voltage is simple $V = V_1$.
-If you short circuit the terminals A and B, a current $I_{sc} = V_1 / R_{\rm src}$ will flow.  Ohm's Law ensures a linear relationship between I and V, so that these two points fully define the $I$-$V$ curve for this device, as shown in Fig.~\ref{fig:vrr_iv}.  It is left as an exercise to show that the slope of the source $IV$ curve in this case is $-1/R_{\rm src}$, in entirely reasonable result, since the slope of a load resistor $IV$ curve, with current in the opposite direction, is $1/R$.
+So far, we have only considered ideal voltage sources.  All real voltage sources have additional parasitic features.  For instance, real batteries provide a voltage but also have an internal resistance.  In fact all voltage sources you will encounter in ordinary circuits will have some source resistance, which is modeled as an additional resistor in series with an ideal source, as shown in Fig.~\ref{fig:vrr}a.  What is the $I$-$V$ curve of such an object?  If you leave the two terminals isolated from each other (an open circuit) no current will flow, so the voltage drop across the resistor $R_{\rm src}$ is zero, and the voltage is simply $V = V_1$.
+If you short circuit the terminals A and B, a current $I_{sc} = V_1 / R_{\rm src}$ will flow.  Ohm's Law ensures a linear relationship between I and V, so that these two points fully define the $I$-$V$ curve for this device, as shown in Fig.~\ref{fig:vrr_iv}.  It is left as an exercise to show that the slope of the source $IV$ curve in this case is $-1/R_{\rm src}$, an entirely reasonable result, since the slope of a load resistor $IV$ curve, with current in the opposite direction, is $1/R$.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -411,14 +411,14 @@ No matter how complicated the actual circuit is, if one part is connected to the
 
 There's a tremendously powerful tool that we get, essentially for free, from our understanding of $I-V$ curves for two-terminal networks.
 
-If you set out to build the most complicated two-terminal network that you can imagine which includes resistors, voltages source, and wires, you have at your disposal:   Ohm's Law, Kirchoff's Laws, and the Superposition principle.  These are all linear equations, and so the source $I$-$V$ curve of your circuit, despite all your efforts, will always remain a straight line, such as that of Fig.~\ref{fig:thevenin_source}.  But we can construct any straight line we wish using only a single voltage source in series with a single resistor.  This means that any two-terminal network of resistors and voltage sources can be considered equivalently, with respect to those two-terminals, as a single voltage source in series with a single resistor.  An example is shown in Fig.~\ref{fig:thev_eg}.
+If you set out to build the most complicated two-terminal network that you can imagine which includes resistors, voltage sources, and wires, you have at your disposal:   Ohm's Law, Kirchhoff's Laws, and the Superposition principle.  These are all linear equations, and so the source $I$-$V$ curve of your circuit, despite all your efforts, will always remain a straight line, such as that of Fig.~\ref{fig:thevenin_source}.  But we can construct any straight line we wish using only a single voltage source in series with a single resistor.  This means that any two-terminal network of resistors and voltage sources can be considered equivalently, with respect to those two-terminals, as a single voltage source in series with a single resistor.  An example is shown in Fig.~\ref{fig:thev_eg}.
 
-Conceptually, we can imagine making two measurements of any two-terminal network to determine it's Thevenin equivalent.  Measuring the open-circuit voltage across terminals A and B reveals the Thevenin equivalent voltage $V_{\rm th}$.  Measuring the current $I_{\rm sc}$ that flows when we short-circuit terminals A and B allows us to determine $R_{\rm th}$ from:
+Conceptually, we can imagine making two measurements of any two-terminal network to determine its Thevenin equivalent.  Measuring the open-circuit voltage across terminals A and B reveals the Thevenin equivalent voltage $V_{\rm th}$.  Measuring the current $I_{\rm sc}$ that flows when we short-circuit terminals A and B allows us to determine $R_{\rm th}$ from:
 \begin{displaymath}
 V_{\rm th} = R_{\rm th} I_{\rm sc}.
 \end{displaymath}
 
-In practice, it's almost always easiest to make effective use of the superposition principle.  The Thevenin equivalent resistance is simply the equivalent resistance if all voltage sources are replaced with short-circuits.  If there are multiple voltage sources, it's usually easiest to consider only one voltage source at a time, setting all other voltage source to short-circuits.  The Thevenin equivalent voltage is then the sum of these partial solutions.
+In practice, it's almost always easiest to make effective use of the superposition principle.  The Thevenin equivalent resistance is simply the equivalent resistance if all voltage sources are replaced with short-circuits and all current sources with open circuits.  If there are multiple sources, it's usually easiest to consider only one source at a time, replacing all other voltage sources with short-circuits and all other current sources with open circuits.  The Thevenin equivalent voltage is then the sum of these partial solutions.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -445,7 +445,7 @@ to[R, l=$R_{\rm th}$] ++(0,+2.0) to[short, i>=$I$,-o] ++(1.0,0) node[right]{B};
 \end{circuitikz} \\
 (a) & (b) \\
 \end{tabular}
-\caption{ Two-terminal network diagrams for (a) a fairly complicated network, and (b) it's Thevenin equivalent.}
+\caption{ Two-terminal network diagrams for (a) a fairly complicated network, and (b) its Thevenin equivalent.}
 \label{fig:thev_eg}
 \end{center}
 \end{figure}
@@ -765,7 +765,7 @@ to [short,i=$i$] ++(1.5,0) to[C,l_=$C$] ++(0,-2.0) to[short] ++(-1.5,0);
 \draw (0.0,1.7) node[left]{$v(t)$};
 \end{circuitikz} 
 \caption{An AC voltage source applied to a capacitor.}
-\label{fig:acr}
+\label{fig:acc}
 \end{center}
 \end{figure}
 
@@ -796,8 +796,8 @@ to [short,i=$i$] ++(1.5,0) to[L,l_=$L$] ++(0,-2.0) to[short] ++(-1.5,0);
 \draw (X) node[ground,yscale=2.0]{};
 \draw (0.0,1.7) node[left]{$v(t)$};
 \end{circuitikz} 
-\caption{An AC voltage source applied to a inductor.}
-\label{fig:acr}
+\caption{An AC voltage source applied to an inductor.}
+\label{fig:acl}
 \end{center}
 \end{figure}
 
@@ -855,7 +855,7 @@ inductor ($L$) & $\omega L$ & $\displaystyle +\frac{\pi}{2}$ \\
 \end{center}
 \end{table}
 
-The present situation is summarized in Table~\ref{tbl:rmsimp} and Fig.~\ref{fig:vit}, and it is tempting to think we are finished.  After all, we've found an Ohm's Law like relationship between $v_{\rm rms}$ and $i_{\rm rms}$ for capacitors and inductors, so shouldn't we able to analyze AC circuits just like DC circuits?  The problem is that we do not yet have an equivalent for Kirchoff's Laws.  DC voltages and currents simply add, but now our voltages have a phase, so we can't, for instance, simply add RMS voltages.  Faced with a more complicated circuit, we could derive a new, more complicated differential equation, and solve that.  Fortunately, there's an easier way!
+The present situation is summarized in Table~\ref{tbl:rmsimp} and Fig.~\ref{fig:vit}, and it is tempting to think we are finished.  After all, we've found an Ohm's Law like relationship between $v_{\rm rms}$ and $i_{\rm rms}$ for capacitors and inductors, so shouldn't we able to analyze AC circuits just like DC circuits?  The problem is that we do not yet have an equivalent for Kirchhoff's Laws.  DC voltages and currents simply add, but now our voltages have a phase, so we can't, for instance, simply add RMS voltages.  Faced with a more complicated circuit, we could derive a new, more complicated differential equation, and solve that.  Fortunately, there's an easier way!
 
 \section{Phasors}
 
@@ -1018,7 +1018,7 @@ All of our previous results therefore apply with resistance replaced by impedanc
 Z_{\rm eq} = \sum_i Z_i. 
 \end{equation}
 whereas for components in parallel:
-\begin{equation} \label{eqn:zseries}
+\begin{equation} \label{eqn:zparallel}
 \frac{1}{Z_{\rm eq}} = \sum_i \frac{1}{Z_i}. 
 \end{equation}
 
@@ -1648,7 +1648,7 @@ to[R,l=$2~\rm k\Omega$] ++(3.0,0) coordinate(X) to[R,l=$3~\rm k\Omega$] ++(0,-3)
 \end{center}
 
 
-\item In the circuit below, find the indicated current $I$ in terms $V_{\rm out}$ and $R$:
+\item In the circuit below, find the indicated current $I$ in terms of $V_0$ and $R$:
 \begin{center}
 \begin{circuitikz}[line width=1pt]
 \draw (0,0) to[voltage source,bipoles/length=1.5cm,l=$V_0$] ++(0,+3.0) 
@@ -1658,7 +1658,7 @@ to[R,l=$R$] ++(3.0,0) coordinate(X) to[R,l=$R$] ++(0,-3) to[short] ++(-3.0,0);
 \end{center}
 
 
-\item In the circuit below, find the indicated current $I$ in terms of the DC voltage $V_{\rm out}$, and the component values $R$, and $C$:
+\item In the circuit below, find the indicated current $I$ in terms of the DC voltage $V_0$, and the component values $R$, and $C$:
 \begin{center}
 \begin{circuitikz}[line width=1pt]
 \draw (0,0) to[voltage source,bipoles/length=1.5cm,l=$V_0$] ++(0,+3.0) 
@@ -1667,7 +1667,7 @@ to[short,i=I] ++(3.0,0) coordinate(X) to[C,l=$C$] ++(0,-3) to[short] ++(-3.0,0);
 \end{circuitikz} 
 \end{center}
 
-\item In the circuit below, find the indicated current $I$ in terms of the DC voltage $V_{\rm out}$, and the component values $R$, and $C$:
+\item In the circuit below, find the indicated current $I$ in terms of the DC voltage $V_0$, and the component values $R$, and $C$:
 \begin{center}
 \begin{circuitikz}[line width=1pt]
 \draw (0,0) to[voltage source,bipoles/length=1.5cm,l=$V_0$] ++(0,+3.0) 
@@ -1675,7 +1675,7 @@ to[C,l=$C$] ++(3.0,0) to[R,l=$R$,i=$I$] ++(0,-3) to[short] ++(-3.0,0);
 \end{circuitikz} 
 \end{center}
 
-\item In the circuit below, which includes an inductor with inductance $L$, find the indicated current $I$ in terms of the DC voltage $V_{\rm out}$, and the component values $L$, and $R$:
+\item In the circuit below, which includes an inductor with inductance $L$, find the indicated current $I$ in terms of the DC voltage $V_0$, and the component values $L$, and $R$:
 \begin{center}
 \begin{circuitikz}[line width=1pt]
 \draw (0,0) to[voltage source,bipoles/length=1.5cm,l=$V_0$] ++(0,+3.0) 
@@ -1802,7 +1802,7 @@ to[short,i=$I$,*-] ++(3.0,0);
 \end{circuitikz} 
 \end{center}
 (a) Suppose we want to solve for the current $I$ in terms of the known quantities $V_0$, $R_1$,$R_2$, and $R_3$.  There are four unknown quantities $I$, $I_1$, $I_2$, $I_3$, so we will need to find four independent equations.  Find two equations from KCL and two equations from KVL to yield a total of four independent equations.  You {\bf do not} need to solve these equations!
-(b) The solution to this system of equations zx b  hn nhyresults in:
+(b) The solution to this system of equations results in:
 \begin{displaymath}
 \frac{V_0}{I} = \frac{(R_1 + R_2)\,R_3 + 2 R_1 R_2}{2 R_3 + R_1 + R_2}
 \end{displaymath}
