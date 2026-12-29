@@ -1,3 +1,4 @@
+\input{accessibility/hw4_ising}
 \documentclass[12pt]{article}
 
 \usepackage[dvips,letterpaper,margin=0.75in,bottom=0.5in]{geometry}
@@ -37,7 +38,7 @@ where the probability of outcome $X_{n+1}$ depends {\em solely} on
 outcome $X_{n}$.  We can write this requirement formally as:
 $$Pr(X_{n+1} | X_1, X_2, \ldots, X_{n}) = Pr(X_{n+1}| X_n)$$ The
 indices are generally interpreted as time steps, and the change from
-$X_n$ to $X_{n+1}$, following $Pr(X_{n+1}|X_{n}$), is called a {\bf
+$X_n$ to $X_{n+1}$, following $Pr(X_{n+1}|X_{n})$, is called a {\bf
   transition}. 
 
 The memory-less nature of a Markov Chain makes it quite well suited for
@@ -74,7 +75,7 @@ probability $A(X \to Y)$.  If we do not accept the new state, we
 simply hold the current state for the next step as well.
 By construction, the probability that a state $X$ is updated to a new
 state $Y \ne X$ is therefore:
-$$W(X \to Y) = Q(X \to Y) A(A \to Y)$$
+$$W(X \to Y) = Q(X \to Y) A(X \to Y)$$
 
 So far, we have only succeeded in constructing a Markov Chain.  But we
 want to construct the specific Markov chain whose elements $X$, after
@@ -157,7 +158,7 @@ is the average alignment of the neighbors, and $n=4$ in our 2-D case.  When the 
 E_{\downarrow} = J n \bar{s}
 \end{equation}
 The partition function for the single spin is then:
-$$Z_i = exp(-Jn\bar{s}/kT) + exp(-Jn\bar{s}/kT) = 2 cosh(Jn\bar{s}/kT)$$
+$$Z_i = \exp(Jn\bar{s}/kT) + \exp(-Jn\bar{s}/kT) = 2 \cosh(Jn\bar{s}/kT)$$
 and the expected value for the spin is:
 $$\bar{s_i} = \frac{(1)\,\exp(Jn\bar{s}/kT) + (-1)\,\exp(-Jn\bar{s}/kT)}{Z_i} = \frac{2 \sinh(Jn\bar{s}/kT)}{2 \cosh(Jn\bar{s}/kT)} = \tanh(Jn\bar{s}/kT)$$
 In the mean field approximation, we assume that:
@@ -184,12 +185,12 @@ at $\bar{s}=0$ is unstable.  If a small fluctuation makes $\bar{s}$
 non-zero, e.g. positive, then $\tanh(Jn\bar{s}/kT)$ is even more
 positive.  
 
-Below
+Above
 \begin{equation}
 T_{\rm C} = J n / k = 4 J / k
 \end{equation}
-the magnetization is zero, but above this
-temperature, the magnetism takes some non-zero value.  This is an
+the magnetization is zero, but below this
+temperature, the magnetization takes some non-zero value.  This is an
 excellent example of spontaneous symmetry breaking.  When observed,
 the systems will tend to align upward or downward, seemingly
 indicating a preferred direction, but in fact, the probability of the
@@ -224,15 +225,16 @@ particularly important for small scale models such as ours.
 
 \item We initialize an $L \times L$ array with each value either 1 or -1.
 
-\item We pick a randomly chosen site and flip its sign.  This is
-  symmetric, so that Equation~\ref{eqn:symmetric} is satisfied.
+\item We pick a randomly chosen site and propose to flip its sign.  This is
+  symmetric, so that Equation~\ref{eqn:symmetric} is satisfied.  A {\bf sweep}
+  is $L \times L$ such attempts, so that each site is proposed once on average.
 
 \item Calculate the energy change $\Delta E$ due to the flip:
-$$ \frac{\Delta E}{\epsilon} \;=\; 2 \frac{J}{\epsilon} s_i \sum_{\text{nn}} s_j $$
+\[ \frac{\Delta E}{\epsilon} \;=\; 2 \frac{J}{\epsilon} s_i \sum_{\text{nn}} s_j \]
 where $\sum_{\text{nn}}$ denotes the sum over the four nearest neighbors of site $i$.
   
 \item If $\Delta E < 0$, accept the proposed flip. If not, accept the flip with probability
-  $$p = \exp\left(-\frac{\Delta E}{\epsilon} \frac{T_0}{T} \right)$$
+  \[p = \exp\left(-\frac{\Delta E}{\epsilon} \frac{T_0}{T} \right)\]
 
 \end{itemize}
 
@@ -242,119 +244,176 @@ where $\sum_{\text{nn}}$ denotes the sum over the four nearest neighbors of site
 
 \section{Required Functions}
 
-You must implement the following functions as part of your solution.
-You may substitute similar signatures if using a language other than
-Python, but you must use exactly these signatures if using Python. You
-do not need to include the docstrings.  You are encouraged to define
-additional functions as part of your solution, but these functions are
-the most significant.
-
+\noindent
+Define these functions at the top level of your notebook (not inside
+another function), and use them in your solution.  {\bf Please stick to
+these function names and definitions.}  It will help us help you debug
+your code.  As explained in HW 1 (Section ``Keyword-Only Arguments''),
+every required function takes {\bf keyword-only arguments}, with exactly
+the names given here; {\tt hw4check} does not accept positional
+definitions.  Every required function {\bf returns} its results: it
+does not change the lattice you pass to it.
+\begin{itemize}
+\item An $L \times L$ lattice of randomly chosen spins, each $+1$ or
+  $-1$ with equal probability, and an $L \times L$ lattice with every
+  spin equal to {\tt s}:
 \begin{python}
 def random_lattice(*, L):
-    """
-    Return an LxL 2-D lattice with randomly assigned spin values.
+    # your code here
+    return lattice # ndarray of shape (L, L), each value +1 or -1
 
-    Parameters:
-      L : int 1-D   length of square lattice
-
-    Returns:
-      ndarray of int, shape (L, L) randomly filled with +1 or -1.
-    """
-    pass
+def constant_lattice(*, s, L):
+    # your code here
+    return lattice # ndarray of shape (L, L), every value s
 \end{python}
-
+\item The energy per spin $e = H/L^2$ and the magnetization per spin
+  $m$ of a lattice, with periodic boundary conditions:
 \begin{python}
-  def const_lattice(*, s, L):
-    """
-    Return an LxL 2-D lattice filled with a constant spin value.
+def avg_energy(*, lattice, J=1.0):
+    # your code here
+    return e # energy per spin, in units of epsilon
 
-    Parameters:
-      s : int Spin value to assign to every lattice site 
-      L : int 1-D   length of square lattice
-
-    Returns:
-      ndarray of int, shape (L, L) filled with value s.
-    """
+def avg_magnetization(*, lattice):
+    # your code here
+    return m # magnetization per spin, from -1 to 1
 \end{python}
-
+  Count each pair of neighbors once.  {\tt np.roll} gives you the
+  neighbors of every site at once, wrapping around the edges.  Test
+  values: a lattice of $+1$ spins, one with its lower half $-1$
+  (stripes), and a checkerboard:
 \begin{python}
-def avg_energy(lattice, *, J=1.0):
-    """
-    Return the average energy per spin of a 2-D spin lattice.
-
-    Parameters:
-      lattice : ndarray of int, shape (L, L), spin configuration
-      J : float coupling strength
-
-    Returns:
-      float total energy of the lattice configuration.
-    """
-    pass
-\end{python}      
-
-\begin{python}
-def avg_magnetization(lattice):
-    """
-    Return the average magnetization per spin of a 2-D spin lattice.
-
-    Parameters:
-      lattice : ndarray of int, shape (L, L), spin configuration
-
-    Returns:
-      int absolute value of the total magnetization.
-    """
-\end{python}      
-
-\begin{python}
-def metropolis_flip(lattice, *, T, nsweep=1, J=1.0):
-    """
-    Update a 2-D spin lattice using the Metropolis algorithm.
-
-    A total of nsweep x L x L single-spin flip attempts are made,
-    where each attempt chooses a random lattice site and applies the
-    Metropolis acceptance criterion.
-
-    Parameters:
-      lattice : ndarray of int, shape (L, L), spin configuration
-      T : float temperature
-      nsweep : int number of full-lattice sweeps
-      J : float coupling strength
-
-    Returns:
-      ndarray of int, shape (L, L) updated lattice configuration.
-    """
-    pass  
+up = constant_lattice(s=1, L=4)
+stripes = up.copy()
+stripes[2:, :] = -1
+board = np.array([[(-1) ** (i + j) for j in range(4)] for i in range(4)])
+for lattice in [up, stripes, board]:
+    print(avg_energy(lattice=lattice, J=1.0), avg_magnetization(lattice=lattice))
 \end{python}
+  should output:
+\begin{verbatim}
+-2.0 1.0
+-1.0 0.0
+2.0 0.0
+\end{verbatim}
+\item The Metropolis algorithm, as described in Section ``Numerical
+  Model for the Ising Model'':  {\tt nsweep} sweeps of $L \times L$
+  single-spin flip attempts, each at a randomly chosen site:
+\begin{python}
+def metropolis_flip(*, lattice, T, nsweep=1, J=1.0):
+    lattice = lattice.copy() # leave the lattice passed in unchanged
+    # your code here
+    return lattice # the updated lattice
+\end{python}
+  Test value: a lattice of $+1$ spins with one spin flipped returns to
+  all $+1$ at a low temperature:
+\begin{python}
+lattice = constant_lattice(s=1, L=10)
+lattice[3, 4] = -1
+lattice = metropolis_flip(lattice=lattice, T=0.01, nsweep=20, J=1.0)
+print(avg_magnetization(lattice=lattice))
+\end{python}
+  should output:
+\begin{verbatim}
+1.0
+\end{verbatim}
+\end{itemize}
 
+\section{Checking Your Notebook: hw4check}
+
+\noindent
+As in the previous assignments, this assignment comes with a checker,
+{\tt hw4check.py}, available with the assignment on the course website.
+Put it in the same folder as your notebook.  If you work on a cloud
+server (e.g.\ JupyterHub or Google Colab), upload {\tt hw4check.py}
+next to your notebook there.  Do not modify it.  Use it as follows:
+\begin{itemize}
+\item {\bf Import it} in the first cell of your notebook, along with everything else you need:
+\begin{python}
+# Setup
+import numpy as np
+import matplotlib.pyplot as plt
+import hw4check
+\end{python}
+\item {\bf Label your cells.}  The first line of every other code cell is a comment naming the
+  problem it belongs to: {\tt \# Problem 1}, {\tt \# Problem 2} or {\tt \# Problem 3}.
+\item {\bf Required functions.}  Define the functions listed above, exactly as described, with
+  keyword-only arguments.
+\item {\bf Report each result} once, with {\tt hw4check.report}, in the cell where you calculate it:
+\begin{python}
+hw4check.report("P1 e", e)
+\end{python}
+  The results to report are listed with each problem.
+\item {\bf Register the required plots} by calling {\tt hw4check.figure} right after making each
+  one, in place of {\tt plt.show()}:
+\begin{python}
+hw4check.figure("P3 m")
+\end{python}
+\item {\bf Run the checker in the last cell:}
+\begin{python}
+import hw4check; hw4check.run()
+\end{python}
+  It tests your functions with the test values in this assignment,
+  checks that every result and plot is there, tells you whether each result is correct to within
+  the expected precision, and warns you about signs of cells run out of order.  It ends either
+  with ``ready to submit'' or with a list of what is still to do.
+\end{itemize}
+{\bf Before submitting, use Kernel $\rightarrow$ Restart \& Run All}, and check that the last cell
+says ``ready to submit''.  If you cannot get there, add a text (markdown) cell at the end of your
+notebook explaining why.  An honest result outside the expected precision, with your explanation,
+is better than one tuned to pass.  Passing the checker does not guarantee credit: we run
+additional tests when grading.
 
 \section{Homework Problems}
 
 \noindent
-{\bf Problem 1:} Implement the functions {\tt random\_lattice} and
-{\tt constant\_lattice} and demonstrate that they work by printing the
-lattice for a few different test cases.\\[4pt]
+{\bf Please submit one PDF file (including output) and one python
+  notebook file (.ipynb) of your completed assignment}, after Restart
+\& Run All, with {\tt hw4check.run()} in the last cell.  This
+assignment must be done in Python, in a Jupyter notebook.
+You will receive {\bf zero credit if you do not use our system of
+  units consistently!}  Give temperatures in units of $T_0$ and
+energies in units of $\epsilon$.  Use $J = 1\,\epsilon$ and $L = 10$
+throughout, except in the test values.\\[8pt]
 
 \noindent
-{\bf Problem 2:} Implement the functions {\tt avg\_energy} and {\tt
-  avg\_magnetization} and test that they give the expected results
-for constant lattices of +1 and -1.\\[4pt]
+{\bf Problem 1:} Implement the functions {\tt random\_lattice}, {\tt
+  constant\_lattice}, {\tt avg\_energy} and {\tt avg\_magnetization},
+and run the test values above.  Print a random lattice.  Calculate the
+energy per spin and the magnetization per spin of a lattice of $+1$
+spins and of a lattice of $-1$ spins, and compare them to your
+expectation in the comments.  Report the energy and magnetization per
+spin of the lattice of $-1$ spins as {\tt "P1 e"} and {\tt "P1
+  m"}.\\[4pt]
 
 \noindent
-{\bf Problem 3:} Implement the function {\tt metropolis\_flip}.  For a
-random lattice with $L=10$, $T=0.1~T_0$ and $J=1$, show that after {\tt
-  nsweep=1000} the final state is either all 1's or all -1's.  This is
-an example of spontaneous symmetry breaking.\\[4pt]
+{\bf Problem 2:} Implement the function {\tt metropolis\_flip}, and run
+its test value above.  Starting from a random lattice, apply {\tt
+  nsweep=1000} sweeps at $T = 1\,T_0$, well below the critical
+temperature.  Print the final lattice, and show that it is (nearly) all
+$+1$ or all $-1$.  Run it a few times:  which way it ends up is
+random.  This is an example of spontaneous symmetry breaking.  (At
+much lower temperatures, a random lattice often freezes into stripes
+of $+1$ and $-1$ spins wrapping around the lattice, which take far
+longer to disappear.)  Report
+the magnetization per spin of the final lattice as {\tt "P2
+  m"}.\\[4pt]
 
 \noindent
-{\bf Problem 4:} For each temperature $T$, initialize a random lattice
-with $L=10$ and $J=1$, then apply {\tt NINIT=200} sweeps to initialize
-the lattice.  Follow this with {\tt NMEAS= 40} measurement sweeps.  At
-each sweep calculate the spin-averaged energy and magnetism, and
-average these across the measurement sweeps.  Plot average energy
-versus $T$ and average magnetization versus $T$ for $T$ ranging from
-$0.5~T_0$ to $5.0~T_0$ in steps of $0.25~T_0$.  You should see a clear
-phase transition.\\[4pt]
-
-
+{\bf Problem 3:} For each temperature $T$ from $1.0\,T_0$ to
+$5.0\,T_0$ in steps of $0.25\,T_0$ (17 temperatures), start from a new
+random lattice and apply 1000 sweeps to bring it into equilibrium.
+Follow this with 40 measurement sweeps, one at a time ({\tt
+  nsweep=1}), calculating the energy per spin $e$ and the magnetization
+per spin $m$ after each.  Average $e$ and the absolute value $|m|$ over
+the 40 measurement sweeps.  (On a small lattice, the whole lattice can
+flip from $+$ to $-$, so $m$ itself would average toward zero.)  Plot
+the average $|m|$ versus $T$ and register the plot as {\tt "P3 m"};
+plot the average $e$ versus $T$ and register it as {\tt "P3 e"}.  On
+both plots, mark the exact critical temperature for an infinite
+lattice.  You should see a clear phase transition.  Comment on where
+you see it in each plot, compared to the exact and the mean field
+critical temperatures.  Report the 17 temperatures as {\tt "P3 T"}, the
+17 averages of $|m|$ as {\tt "P3 m"}, and the 17 averages of $e$ as
+{\tt "P3 e"}.\\[4pt]
 
 \end{document}
